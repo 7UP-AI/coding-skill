@@ -1,41 +1,47 @@
 ---
 name: release-changelog
-description: 根据 Conventional Commits 自动生成或更新 CHANGELOG，用于发布前整理变更、打 tag 前统一记录。包含可执行脚本，支持 dry-run、指定版本与起始 ref。
+description: 根据 Conventional Commits 自动生成或更新 CHANGELOG，用于发布前整理变更、打 tag 前统一记录。包含可执行脚本，支持 dry-run、指定版本与起始 ref。符合 Agent-Skill 标准。
+meta:
+  tags:
+    - release
+    - changelog
+    - conventional-commits
+    - script
+    - nodejs
+  install: global
+  audience: team
+  trigger: 发版前整理变更、更新 CHANGELOG、打 tag 前写版本说明
+  prereq: [Node.js, Git 仓库根目录]
 ---
 
 # Release Changelog
 
-根据仓库中的 **Conventional Commits** 自动生成或更新 `CHANGELOG.md`，适用于发布前整理变更、打 tag 前统一记录版本历史。本 skill 包含一个 Node 脚本，可在任意 Git 仓库根目录执行。
+根据 **Conventional Commits** 自动生成或更新 `CHANGELOG.md`，发版前整理变更、打 tag 前记录。含 Node 脚本，在 Git 仓库根目录执行。符合 Agent-Skill 标准，保持精简。
 
 ## 何时使用
 
-- 用户说「准备发版」「更新 CHANGELOG」「根据 commit 生成 changelog」「release 前整理变更」
-- 需要把最近一批 commit 按类型整理成 [Keep a Changelog](https://keepachangelog.com/) 格式
-- 打新 tag / 发新版本前要写一段版本说明
-- 团队约定使用 Conventional Commits（`feat:`, `fix:`, `docs:` 等），希望自动汇总
+- 用户说「准备发版」「更新 CHANGELOG」「根据 commit 生成 changelog」
+- 需把最近 commit 按类型整理成 [Keep a Changelog](https://keepachangelog.com/) 格式
+- 打新 tag / 发新版本前写版本说明
+- 团队用 Conventional Commits（`feat:`, `fix:`, `docs:` 等）希望自动汇总
 
 ## 前置条件
 
-- 当前目录是 Git 仓库根目录（或通过 `--repo` 指定）
-- 已安装 Node.js（脚本为 ESM，无额外依赖）
-- Commit 消息尽量符合 [Conventional Commits](https://www.conventionalcommits.org/)（不强制，不符合的会归入「Other」）
+- Git 仓库根目录（或 `--repo` 指定）
+- Node.js（脚本 ESM，无额外依赖）
+- Commit 尽量符合 [Conventional Commits](https://www.conventionalcommits.org/)（不符合归入「Other」）
 
 ## 使用方式
 
-### 1. 确定脚本路径
+### 1. 脚本路径
 
-若通过 `npx skills add` 安装本 skill，脚本位于 skill 目录下的 `scripts/update-changelog.mjs`。例如全局安装后可能在：
-
-- macOS/Linux: `~/.agents/skills/<provider>/coding-skills/release-changelog/scripts/update-changelog.mjs`
-- 或 Cursor/Codex 的 skills 目录中的对应路径
-
-在**要生成 CHANGELOG 的仓库根目录**执行：
+脚本：`scripts/update-changelog.mjs`（安装后位于 skill 目录下）。在**要生成 CHANGELOG 的仓库根目录**执行：
 
 ```bash
 node /path/to/release-changelog/scripts/update-changelog.mjs [选项]
 ```
 
-若把本仓库 clone 到本地，可直接在项目根目录执行：
+本地 clone 本仓库时，可在项目根目录执行：
 
 ```bash
 node /path/to/coding-skills/skills/release-changelog/scripts/update-changelog.mjs

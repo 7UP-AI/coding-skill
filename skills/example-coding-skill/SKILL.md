@@ -1,49 +1,42 @@
 ---
 name: example-coding-skill
-description: 示例 Coding Skill 模板。用于演示团队 skill 的写法与结构，可复制此目录并修改为实际技能。
+description: 示例 skill 模板，演示写法与结构，可复制并修改。符合 Agent-Skill 标准。
+meta:
+  tags: [template, doc, workflow]
+  install: project
+  audience: team
+  trigger: 参考如何编写 skill、复制为新 skill 起点时
 ---
 
 # Example Coding Skill
 
-本 skill 为占位模板，便于团队参考并新增自己的 coding skill。
+占位模板，可复制作新 skill 起点。详见仓库根目录 SKILL-SPEC.md。
 
 ## 何时使用
 
-- 需要参考如何编写一个 coding skill 时
-- 复制本目录作为新 skill 的起点时
+- 参考如何编写 coding skill 时
+- 复制本目录作新 skill 起点时
 
-## 如何编写 SKILL.md
+## 如何编写 SKILL.md（精简）
 
-1. **Frontmatter**：顶部 YAML 块，至少包含 `name` 和 `description`。
-2. **标题与说明**：一级标题为技能名，简短说明用途。
-3. **何时使用**：列出应触发该技能的用户意图或场景。
-4. **使用方式**：命令、步骤、参数说明。
-5. **示例**：具体命令或对话示例。
-6. **注意事项**：环境依赖、约定、限制等。
+1. **Frontmatter**：`name`、`description` 必填；选填放 `meta`（见 SKILL-SPEC.md）。
+2. **正文**：一级标题 + 简短说明 + 何时使用（列表）+ 使用方式 + 示例 + 注意事项。
+3. 只写 Agent 必需内容，细节外链。
 
 ## 示例结构
 
 ```markdown
 ---
 name: my-skill
-description: 一句话描述该技能在什么场景下使用。
+description: 一句话描述在什么场景下使用。
 ---
-
 # My Skill
-
 简短说明。
-
 ## 何时使用
-
-- 用户说 / 做 X 时
-- 需要 Y 时
-
+- 用户说/做 X 时
 ## 使用方式
-
-步骤或命令说明。
-
+步骤或命令。
 ## 示例
-
 \`\`\`bash
 npx some-cli --option value
 \`\`\`
@@ -51,4 +44,4 @@ npx some-cli --option value
 
 ## 维护
 
-新增或修改 skill 后提交到本仓库，团队通过 `npx skills update` 或重新 `npx skills add` 获取更新。
+提交到本仓库后，团队 `npx skills update` 或重新 `npx skills add` 即可。

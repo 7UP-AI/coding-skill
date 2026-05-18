@@ -31,21 +31,22 @@ npx skills add owner/coding-skills
 
 安装后，在项目根目录执行 `npx skills update` 即可拉取本仓库最新 skill。
 
-### Claude Code 插件市场
+### 插件市场（可选）
 
-在 Claude Code 中执行：
+如果使用的 Agent 客户端支持插件市场或 skill marketplace，可按该客户端的文档添加本仓库地址。例如：
 
 ```
-/plugin marketplace add <your-org>/coding-skills
+<marketplace-add-command> <your-org>/coding-skills
 ```
 
-然后通过 **Browse and install plugins** 选择并安装需要的 skill。
+然后在客户端的插件或 skill 列表中选择需要的 skill。
 
 ## 已有 Skills
 
 | Skill | 说明 |
 |-------|------|
 | **example-coding-skill** | 示例模板，演示团队 skill 的写法与结构，可复制作为新 skill 的起点。 |
+| **cf-agent-tools** | 将 mcp-confluence 的 CF/Confluence 文档能力沉淀为通用 Agent skill，支持 MCP 配置指引、本地凭证规则、搜索/读取/按标题查询/列空间/CQL，以及带确认保护的创建、复制、更新页面流程。 |
 | **release-changelog** | 根据 Conventional Commits 自动生成或更新 CHANGELOG，用于发版前整理变更、打 tag 前统一记录。含可执行脚本，支持 dry-run、指定版本与起始 ref。 |
 
 ## 目录结构
@@ -59,6 +60,11 @@ coding-skills/
 │   │   ├── SKILL.md
 │   │   └── scripts/
 │   │       └── update-changelog.mjs
+│   ├── cf-agent-tools/        # CF/Confluence 文档访问、页面管理与 MCP 配置
+│   │   ├── SKILL.md
+│   │   ├── references/
+│   │   ├── assets/
+│   │   └── scripts/
 │   └── <skill-name>/          # 每个 skill 一个子目录
 │       └── SKILL.md           # 技能说明与使用方式
 ├── screenshots/               # 可选：技能截图或示例
@@ -74,7 +80,7 @@ coding-skills/
 - **元数据**：必填 `name`、`description`；选填 **tags**（标签）、**scope**（适用范围）
 - **标签**：用于分类与检索，如 `release`、`changelog`、`script`
 - **适用范围**：可注明适用平台、适用对象、触发场景、前置条件等
-- 与 Cursor / Codex / Claude Code 等 Agent-Skill 规范对齐
+- 与通用 Agent-Skill 规范对齐，不绑定具体 Agent 平台或客户端
 
 ## 添加新 Skill
 
